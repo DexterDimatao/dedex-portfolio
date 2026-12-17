@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
+import { Icon } from './Icon';
+import { Logo } from './Logo';
 
 export function Nav({ isDark, onToggleTheme }) {
   const { wordmark, links, ctaLabel, ctaHref } = portfolioData.nav;
@@ -35,12 +36,16 @@ export function Nav({ isDark, onToggleTheme }) {
   return (
     <header className="sticky top-0 z-40 border-b border-ink-border/60 bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Small Swiss Wordmark */}
+        {/* Brand Logo + Small Swiss Wordmark */}
         <a
           href="#home"
-          className="group flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.28em] text-ink"
+          className="group flex items-center gap-2.5 font-sans text-sm font-semibold tracking-[0.28em] text-ink"
         >
-          <span className="inline-block h-2.5 w-2.5 -skew-x-12 bg-accent-500 transition-transform duration-200 group-hover:scale-125" />
+          <Logo
+            variant="primary"
+            className="h-7 w-auto transition-transform duration-200 group-hover:scale-105"
+            alt="Dexter P. Dimatao mark"
+          />
           <span>{wordmark}</span>
         </a>
 
@@ -78,7 +83,7 @@ export function Nav({ isDark, onToggleTheme }) {
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             className="inline-flex h-9 w-9 items-center justify-center border border-ink-border bg-surface text-ink transition-colors hover:border-accent-500 hover:bg-accent-500 hover:text-black"
           >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            <Icon name={isDark ? 'sun' : 'moon'} size={18} />
           </button>
 
           <a
@@ -86,7 +91,7 @@ export function Nav({ isDark, onToggleTheme }) {
             className="hidden items-center gap-1.5 border border-ink px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-ink transition-all duration-200 hover:-skew-x-6 hover:border-accent-500 hover:bg-accent-500 hover:text-black sm:inline-flex"
           >
             <span>{ctaLabel}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <Icon name="arrow-up-right" size={14} />
           </a>
 
           <button
@@ -96,7 +101,7 @@ export function Nav({ isDark, onToggleTheme }) {
             aria-expanded={menuOpen}
             className="inline-flex h-9 w-9 items-center justify-center border border-ink text-ink md:hidden"
           >
-            <Menu className="h-4 w-4" />
+            <Icon name="menu" size={18} />
           </button>
         </div>
       </div>
@@ -112,16 +117,19 @@ export function Nav({ isDark, onToggleTheme }) {
             className="fixed inset-0 z-50 flex flex-col justify-between bg-ink p-6 text-paper md:hidden"
           >
             <div className="flex items-center justify-between border-b border-white/15 pb-4">
-              <span className="font-sans text-sm font-semibold tracking-[0.28em]">
-                {wordmark} // MENU
-              </span>
+              <div className="flex items-center gap-2.5">
+                <Logo variant="inverted" className="h-7 w-auto" />
+                <span className="font-sans text-sm font-semibold tracking-[0.28em]">
+                  {wordmark} // MENU
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close navigation menu"
                 className="inline-flex h-10 w-10 items-center justify-center border border-white/30 text-paper hover:border-accent-500 hover:bg-accent-500 hover:text-black"
               >
-                <X className="h-5 w-5" />
+                <Icon name="close" size={18} />
               </button>
             </div>
 
@@ -154,7 +162,7 @@ export function Nav({ isDark, onToggleTheme }) {
                 className="inline-flex items-center gap-1.5 border border-accent-500 bg-accent-500 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-black"
               >
                 <span>{ctaLabel}</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <Icon name="arrow-up-right" size={15} />
               </a>
             </div>
           </motion.div>
