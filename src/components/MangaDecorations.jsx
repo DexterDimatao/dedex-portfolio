@@ -1,29 +1,48 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import inkSplatterWebp from '../assets/logo/mark-ink-splatter.webp';
+import MarkCrosshairSvg from '../assets/logo/mark-crosshair.svg?react';
+import MarkHazardStripeSvg from '../assets/logo/mark-hazard-stripe.svg?react';
 
 /**
- * Hand-crafted SVG ink splatter accent.
- * Pure vector, zero raster overhead, scales cleanly.
+ * Sliced ink-splatter mark rendered with lazy loading and aria-hidden.
  */
 export function InkSplatter({ className = '', accent = false }) {
   return (
-    <svg
-      viewBox="0 0 220 220"
-      fill="none"
+    <img
+      src={inkSplatterWebp}
+      alt=""
       aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M116 42c8-15 21-24 23-18 2 6-10 22-4 30 6 8 25-6 33 2 8 8-12 20-9 29 3 9 29 12 28 22-1 10-24 4-28 15-4 11 19 25 11 33-8 8-22-13-33-9-11 4-8 28-19 28-11 0-7-23-17-27-10-4-28 17-35 9-7-8 14-24 9-33-5-9-31-3-32-14-1-11 23-11 27-21 4-10-16-26-7-33 9-7 22 14 32 10 10-4 14-16 22-23z"
-        fill={accent ? '#CC47FE' : 'currentColor'}
-      />
-      <circle cx="34" cy="64" r="6" fill="currentColor" />
-      <circle cx="184" cy="52" r="5" fill={accent ? '#CC47FE' : 'currentColor'} />
-      <circle cx="176" cy="176" r="7" fill="currentColor" />
-      <circle cx="48" cy="174" r="4.5" fill={accent ? '#CC47FE' : 'currentColor'} />
-      <circle cx="198" cy="112" r="3.5" fill="currentColor" />
-      <circle cx="22" cy="122" r="3" fill="currentColor" />
-    </svg>
+      loading="lazy"
+      decoding="async"
+      className={`pointer-events-none select-none object-contain ${
+        accent ? 'opacity-85 hue-rotate-15 saturate-150' : 'dark:invert'
+      } ${className}`}
+    />
+  );
+}
+
+/**
+ * Sliced crosshair registration mark.
+ */
+export function CrosshairMark({ className = '' }) {
+  return (
+    <MarkCrosshairSvg
+      aria-hidden="true"
+      className={`pointer-events-none select-none text-ink-muted/60 ${className}`}
+    />
+  );
+}
+
+/**
+ * Sliced diagonal hazard-stripe mark.
+ */
+export function HazardStripeMark({ className = '' }) {
+  return (
+    <MarkHazardStripeSvg
+      aria-hidden="true"
+      className={`pointer-events-none select-none ${className}`}
+    />
   );
 }
 
@@ -67,7 +86,7 @@ export function SpeedLines({ className = '' }) {
 }
 
 /**
- * Diagonal manga slashed section divider.
+ * Diagonal manga slashed section divider with sliced crosshair & hazard accents.
  */
 export function SlashedDivider({ label, number, accentFlip = false }) {
   return (
@@ -76,6 +95,7 @@ export function SlashedDivider({ label, number, accentFlip = false }) {
       className="relative mx-auto my-2 w-full max-w-6xl px-4 sm:px-6 lg:px-8"
     >
       <div className="relative flex items-center gap-4 overflow-hidden py-4">
+        <CrosshairMark className="hidden h-4 w-4 shrink-0 sm:block" />
         <div className="h-px flex-1 bg-ink-border/70" />
         <div className="flex items-center gap-2">
           <span
@@ -95,6 +115,7 @@ export function SlashedDivider({ label, number, accentFlip = false }) {
           </span>
         )}
         <div className="h-px flex-1 bg-ink-border/70" />
+        <CrosshairMark className="hidden h-4 w-4 shrink-0 sm:block" />
       </div>
     </div>
   );
