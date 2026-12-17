@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #f4f4f2;
+  --color-surface: #ffffff;
+  --color-border: #b0b0b0;
+  --color-muted: #7d7d7d;
+  --color-body: #4d4d4d;
+  --color-ink: #000000;
+  --color-grid-line: rgba(0, 0, 0, 0.16);
+  --color-halftone: rgba(0, 0, 0, 0.16);
+  --color-accent-text: #842aa6;
+}
+
+html.dark {
+  --color-bg: #000000;
+  --color-surface: #0b0b0c;
+  --color-border: #3a3a3c;
+  --color-muted: #9a9a9e;
+  --color-body: #d2d2d0;
+  --color-ink: #f4f4f2;
+  --color-grid-line: rgba(244, 244, 242, 0.15);
+  --color-halftone: rgba(204, 71, 254, 0.24);
+  --color-accent-text: #e5a0ff;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #cc47fe;
+    color: #000000;
+  }
+}
+
+/* Subtle Swiss crosshair "+" background grid on paper off-white */
+.bg-crosshair-grid {
+  background-color: var(--color-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 28v8M28 32h8' stroke='%237D7D7D' stroke-opacity='0.28' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+html.dark .bg-crosshair-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 28v8M28 32h8' stroke='%23F4F4F2' stroke-opacity='0.14' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+}
+
+/* Manga halftone dot overlay */
+.bg-halftone {
+  background-image: radial-gradient(var(--color-halftone) 1.25px, transparent 1.25px);
+  background-size: 8px 8px;
+}
+
+.bg-halftone-purple {
+  background-image: radial-gradient(rgba(204, 71, 254, 0.32) 1.35px, transparent 1.35px);
+  background-size: 8px 8px;
+}
+
+/* Diagonal hazard stripe accent for footer */
+.bg-hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    #000000,
+    #000000 10px,
+    #cc47fe 10px,
+    #cc47fe 18px,
+    #48175b 18px,
+    #48175b 22px
+  );
+}
+
+/* Skewed manga parallelogram helpers */
+.skew-tag {
+  transform: skewX(-12deg);
+}
+
+.skew-tag > span,
+.skew-tag > a {
+  display: inline-flex;
+  transform: skewX(12deg);
+}
+
+/* Custom hairline focus styles for WCAG keyboard navigation */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #cc47fe;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
