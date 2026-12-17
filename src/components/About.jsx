@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
+import { Icon } from './Icon';
 
 export function About() {
   const { bio, quickFacts, aboutPhoto } = portfolioData.owner;
@@ -28,7 +29,7 @@ export function About() {
                     src={aboutPhoto.src}
                     alt={aboutPhoto.alt}
                     loading="lazy"
-                    className="h-full w-full object-cover grayscale contrast-110 transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-top grayscale contrast-115 transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   <div
                     aria-hidden="true"
@@ -50,6 +51,7 @@ export function About() {
           {/* Right: Intro & Quick-Facts Grid */}
           <div className="lg:col-span-7">
             <div className="mb-4 flex items-center gap-3">
+              <Icon name="user" size={16} className="text-ink" />
               <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[var(--color-accent-text)]">
                 01 // ABOUT ME
               </span>
