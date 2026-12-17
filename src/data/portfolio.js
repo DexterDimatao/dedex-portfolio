@@ -22,6 +22,11 @@ export const portfolioData = {
       'Custom PC builder & hardware troubleshooter crafting clean, reliable machines — and bringing that craft to the web.',
     jpAccent: 'ポートフォリオ',
     jpSubAccent: 'ハードウェア // ビルド',
+    cv: {
+      href: '/Dexter-Dimatao-CV.pdf',
+      filename: 'Dexter-P-Dimatao-CV.pdf',
+      label: 'Download CV',
+    },
     heroPhoto: {
       src: ownerHeroImg,
       alt: 'Portrait of Dexter P. Dimatao in formal suit against a clean backdrop',
@@ -29,8 +34,8 @@ export const portfolioData = {
     },
     aboutPhoto: {
       src: ownerAboutImg,
-      alt: 'Candid portrait of Dexter P. Dimatao resting in school uniform',
-      caption: 'FIG. 02 — DEXTER P. DIMATAO // CANDID',
+      alt: 'Dexter P. Dimatao working at a desktop workstation with monitor, PC tower, and headset',
+      caption: 'FIG. 02 — WORKSTATION // DEXTER P. DIMATAO',
     },
     bio: "Hi, I'm Dexter, a 22-year-old tech enthusiast from Sumilao, Bukidnon. I love taking machines apart and putting them back together better: building custom PCs, tracking down hardware faults, and making old rigs run like new. I'm also exploring web development, building small projects like Early Learn Hub to bring my hands-on tech mindset to the web.",
     quickFacts: [
