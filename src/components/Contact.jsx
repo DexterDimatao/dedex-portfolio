@@ -5,6 +5,7 @@ import { Icon } from './Icon';
 
 export function Contact() {
   const { headline, subcopy, email, links } = portfolioData.contact;
+  const { cv } = portfolioData.owner;
   const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -73,6 +74,23 @@ export function Contact() {
                   />
                 </a>
               ))}
+            </div>
+
+            {/* Download CV quick action */}
+            <div className="mt-4">
+              <a
+                href={cv.href}
+                download={cv.filename}
+                className="group flex w-full items-center justify-between border border-dashed border-ink bg-paper px-4 py-3 text-ink transition-all duration-200 hover:-skew-x-3 hover:border-solid hover:border-accent-500 hover:bg-accent-500 hover:text-black"
+              >
+                <span className="inline-flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.16em]">
+                  <Icon name="download" size={18} />
+                  <span>{cv.label} (A4 PDF)</span>
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] opacity-75">
+                  {cv.filename}
+                </span>
+              </a>
             </div>
           </div>
 
