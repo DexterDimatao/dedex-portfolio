@@ -15,6 +15,7 @@ export function Hero() {
     tagline,
     heroPhoto,
     location,
+    cv,
   } = portfolioData.owner;
 
   return (
@@ -137,6 +138,16 @@ export function Hero() {
                   size={15}
                   className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
+              </a>
+
+              {/* Download CV Button */}
+              <a
+                href={cv.href}
+                download={cv.filename}
+                className="group inline-flex items-center gap-2 border border-ink-border bg-paper px-5 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink transition-all duration-200 hover:-skew-x-6 hover:border-accent-500 hover:bg-accent-500 hover:text-black"
+              >
+                <Icon name="download" size={16} />
+                <span>{cv.label.toUpperCase()}</span>
               </a>
             </motion.div>
           </div>
