@@ -1,5 +1,6 @@
 import ownerHeroImg from '../assets/owner-1.jpg';
 import ownerAboutImg from '../assets/owner-2.jpg';
+import earlyLearnHubImg from '../assets/projects/early-learn-hub.jpg';
 
 /**
  * Central editable content file for Dexter P. Dimatao's portfolio.
@@ -28,8 +29,8 @@ export const portfolioData = {
     },
     aboutPhoto: {
       src: ownerAboutImg,
-      alt: 'Hardware workbench and PC build showcase frame for Dexter P. Dimatao',
-      caption: 'FIG. 02 — BENCH // CUSTOM BUILDS & DIAGNOSTICS',
+      alt: 'Candid portrait of Dexter P. Dimatao resting in school uniform',
+      caption: 'FIG. 02 — DEXTER P. DIMATAO // CANDID',
     },
     bio: "Hi, I'm Dexter, a 22-year-old tech enthusiast from Sumilao, Bukidnon. I love taking machines apart and putting them back together better: building custom PCs, tracking down hardware faults, and making old rigs run like new. I'm also exploring web development, building small projects like Early Learn Hub to bring my hands-on tech mindset to the web.",
     quickFacts: [
@@ -56,43 +57,63 @@ export const portfolioData = {
   skills: [
     {
       number: '01',
+      icon: 'pc-tower',
       title: 'PC Building',
       category: 'PRIMARY // HARDWARE',
       levelLabel: 'CORE SPECIALTY',
       levelPercent: 94,
       description:
         'Custom desktop builds tailored to budget and workload — thoughtful component pairing, airflow planning, and clean cable management.',
-      tags: ['Custom Builds', 'Part Selection', 'Cable Routing'],
+      tags: [
+        { label: 'Custom Builds', icon: 'cpu' },
+        { label: 'Part Selection', icon: 'gpu' },
+        { label: 'Cable Routing', icon: 'cable-management' },
+      ],
     },
     {
       number: '02',
+      icon: 'tools-troubleshoot',
       title: 'Hardware Troubleshooting',
       category: 'PRIMARY // DIAGNOSTICS',
       levelLabel: 'CORE SPECIALTY',
       levelPercent: 92,
       description:
         'Systematic fault isolation for no-POST, random shutdowns, power delivery faults, RAM instability, GPU artifacts, and storage failures.',
-      tags: ['POST / Boot', 'PSU & Power', 'RAM / GPU / SSD'],
+      tags: [
+        { label: 'POST / Boot', icon: 'motherboard' },
+        { label: 'PSU & Power', icon: 'psu' },
+        { label: 'RAM / GPU / SSD', icon: 'ram' },
+      ],
     },
     {
       number: '03',
+      icon: 'thermal-paste',
       title: 'Maintenance & Upgrades',
       category: 'PRIMARY // RESTORATION',
       levelLabel: 'HANDS-ON PRO',
       levelPercent: 90,
       description:
         'Deep chassis cleaning, thermal paste repasting, BIOS configuration and updates, storage cloning, and fresh OS installations.',
-      tags: ['Thermal Paste', 'BIOS Setup', 'OS Installs'],
+      tags: [
+        { label: 'Thermal Paste', icon: 'thermal-paste' },
+        { label: 'BIOS Setup', icon: 'motherboard' },
+        { label: 'SSD & OS Installs', icon: 'ssd' },
+      ],
     },
     {
       number: '04',
+      icon: 'code',
       title: 'Web Development Basics',
       category: 'SECONDARY // SOFTWARE',
       levelLabel: 'GROWING STACK',
       levelPercent: 68,
       description:
         'Building clean, responsive web interfaces and practical tools using modern front-end fundamentals and version control.',
-      tags: ['React', 'HTML / CSS / JS', 'Git & GitHub'],
+      tags: [
+        { label: 'React', icon: 'code' },
+        { label: 'HTML / CSS / JS', icon: 'code' },
+        { label: 'Git & GitHub', icon: 'git-branch' },
+      ],
     },
   ],
 
@@ -108,6 +129,9 @@ export const portfolioData = {
       tags: ['React', 'Web App', 'Vercel', 'ECCD'],
       url: 'https://early-learn-hub.vercel.app/login',
       ctaLabel: 'Visit',
+      image: earlyLearnHubImg,
+      imageAlt:
+        'EarlyLearn Hub sign-in page for the Municipality of Manolo Fortich MSWDO Early Childhood Care and Development dashboard',
       previewLabel: 'EARLYLEARN HUB // MANOLO FORTICH, BUKIDNON',
     },
     {
