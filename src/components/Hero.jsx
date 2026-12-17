@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
-import { InkSplatter, SpeedLines } from './MangaDecorations';
+import { Icon } from './Icon';
+import { CrosshairMark, InkSplatter, SpeedLines } from './MangaDecorations';
 
 export function Hero() {
   const {
@@ -27,7 +27,7 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.4 }}
           className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink-border/70 pb-3"
         >
           <div className="flex items-center gap-3">
@@ -37,8 +37,9 @@ export function Hero() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted sm:inline">
-              {location}
+            <span className="hidden items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted sm:inline-flex">
+              <Icon name="location" size={14} />
+              <span>{location}</span>
             </span>
             <span className="font-jp text-xs font-bold tracking-[0.24em] text-[var(--color-accent-text)]">
               {jpAccent}
@@ -54,9 +55,10 @@ export function Hero() {
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, delay: 0.04 }}
-              className="mb-3 font-mono text-xs uppercase tracking-[0.24em] text-ink-muted"
+              className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.24em] text-ink-muted"
             >
-              HARDWARE BUILDER // WEB EXPLORER
+              <CrosshairMark className="h-3.5 w-3.5" />
+              <span>HARDWARE BUILDER // WEB EXPLORER</span>
             </motion.p>
 
             {/* Massive Swiss Wordmark + Condensed Split-Color Last Name */}
@@ -130,37 +132,41 @@ export function Hero() {
                 className="group inline-flex items-center gap-2 border border-ink bg-surface px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink transition-all duration-200 hover:-skew-x-6 hover:border-accent-500 hover:bg-accent-500 hover:text-black"
               >
                 <span>CONTACT</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <Icon
+                  name="arrow-up-right"
+                  size={15}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
               </a>
             </motion.div>
           </div>
 
-          {/* Right: Manga-Panel-Framed Photo with Speed Lines & Ink Splatter */}
+          {/* Right: Manga-Panel-Framed Photo with Speed Lines & Sliced Ink Splatter */}
           <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[400px] lg:col-span-5 lg:max-w-none">
             {/* Speed lines & Ink Splatter (simplified/hidden on very small screens) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.88 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
+              transition={{ duration: 0.55, delay: 0.1 }}
               className="pointer-events-none absolute -inset-12 hidden items-center justify-center text-ink/15 sm:flex"
             >
               <SpeedLines className="h-full w-full" />
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.4, rotate: -18 }}
+              initial={{ opacity: 0, scale: 0.5, rotate: -14 }}
               animate={{ opacity: 1, scale: 1, rotate: -6 }}
-              transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute -right-6 -top-8 hidden h-36 w-36 text-ink sm:block"
+              transition={{ duration: 0.45, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute -right-8 -top-9 hidden h-36 w-36 sm:block"
             >
               <InkSplatter className="h-full w-full" />
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.4 }}
+              initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 0.9, scale: 1 }}
-              transition={{ duration: 0.55, delay: 0.35 }}
-              className="pointer-events-none absolute -bottom-7 -left-7 hidden h-28 w-28 sm:block"
+              transition={{ duration: 0.45, delay: 0.22 }}
+              className="pointer-events-none absolute -bottom-7 -left-8 hidden h-28 w-28 sm:block"
             >
               <InkSplatter accent className="h-full w-full" />
             </motion.div>
