@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
+import { Icon } from './Icon';
 
 export function Timeline() {
   const { timeline } = portfolioData;
@@ -16,15 +17,19 @@ export function Timeline() {
           className="mb-12 flex flex-col justify-between gap-4 border-b border-ink-border pb-6 md:flex-row md:items-end"
         >
           <div>
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[var(--color-accent-text)]">
-              04 // EDUCATION
-            </span>
+            <div className="flex items-center gap-2">
+              <Icon name="education" size={18} className="text-ink" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[var(--color-accent-text)]">
+                04 // EDUCATION
+              </span>
+            </div>
             <h2 className="mt-2 font-display text-4xl tracking-wide text-ink sm:text-5xl lg:text-6xl">
               ACADEMIC TIMELINE
             </h2>
           </div>
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-            SUMILAO, BUKIDNON
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
+            <Icon name="location" size={14} />
+            <span>SUMILAO, BUKIDNON</span>
           </span>
         </motion.div>
 
