@@ -4,7 +4,7 @@ import { portfolioData } from '../data/portfolio';
 import { Icon } from './Icon';
 
 export function About() {
-  const { bio, quickFacts, aboutPhoto } = portfolioData.owner;
+  const { bio, quickFacts, aboutPhoto, cv } = portfolioData.owner;
 
   return (
     <section id="about" className="py-16 sm:py-24">
@@ -29,7 +29,7 @@ export function About() {
                     src={aboutPhoto.src}
                     alt={aboutPhoto.alt}
                     loading="lazy"
-                    className="h-full w-full object-cover object-top grayscale contrast-115 transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-[58%_center] grayscale contrast-115 transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   <div
                     aria-hidden="true"
@@ -90,6 +90,34 @@ export function About() {
                   </p>
                 </div>
               ))}
+            </div>
+
+            {/* CV Download & Preview Actions */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={cv.href}
+                download={cv.filename}
+                className="skew-tag inline-flex items-center gap-2 border-2 border-ink bg-ink px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] text-paper transition-all duration-200 hover:border-accent-500 hover:bg-accent-500 hover:text-black"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Icon name="download" size={16} />
+                  <span>{cv.label.toUpperCase()} (PDF)</span>
+                </span>
+              </a>
+
+              <a
+                href={cv.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 border border-ink bg-surface px-4 py-3 font-mono text-xs uppercase tracking-[0.16em] text-ink transition-all duration-200 hover:-skew-x-6 hover:border-accent-500 hover:bg-accent-500 hover:text-black"
+              >
+                <span>VIEW CV</span>
+                <Icon
+                  name="arrow-up-right"
+                  size={14}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </a>
             </div>
           </div>
         </motion.div>
