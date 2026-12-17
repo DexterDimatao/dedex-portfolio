@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dexter P. Dimatao — CV</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        width: 210mm;
+        height: 297mm;
+        background: #ffffff;
+        color: #1a1a1a;
+        font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        padding: 14mm 15mm 12mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .top-bar {
+        height: 5px;
+        background: #000000;
+        margin-bottom: 12px;
+        position: relative;
+      }
+      .top-bar::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 72mm;
+        height: 5px;
+        background: #cc47fe;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 14px;
+      }
+      .eyebrow {
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 9pt;
+        letter-spacing: 0.2em;
+        color: #842aa6;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      h1 {
+        font-size: 28pt;
+        line-height: 0.96;
+        letter-spacing: -0.02em;
+        color: #000000;
+        font-weight: 800;
+      }
+      h1 .accent {
+        color: #842aa6;
+      }
+      .subtitle {
+        margin-top: 6px;
+        font-size: 10.5pt;
+        color: #4d4d4d;
+        font-weight: 500;
+      }
+      .meta-grid {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 8.5pt;
+        color: #333333;
+      }
+      .meta-grid span strong {
+        color: #000000;
+      }
+      .photo-frame {
+        width: 30mm;
+        height: 37mm;
+        border: 2px solid #000000;
+        padding: 2px;
+        background: #f4f4f2;
+        box-shadow: 4px 4px 0 #cc47fe;
+        flex-shrink: 0;
+      }
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        filter: grayscale(100%) contrast(115%);
+        display: block;
+      }
+      .section {
+        margin-top: 14px;
+      }
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .section-num {
+        font-family: 'Consolas', monospace;
+        font-size: 8.5pt;
+        font-weight: 700;
+        color: #000000;
+        background: #f3d3ff;
+        border: 1px solid #842aa6;
+        padding: 1px 6px;
+      }
+      .section-title h2 {
+        font-size: 11pt;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #000000;
+        font-weight: 800;
+      }
+      .section-title .line {
+        flex: 1;
+        height: 1px;
+        background: #b0b0b0;
+      }
+      .summary {
+        font-size: 9.8pt;
+        line-height: 1.5;
+        color: #333333;
+        background: #f4f4f2;
+        border-left: 3px solid #cc47fe;
+        padding: 9px 12px;
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .card {
+        border: 1px solid #b0b0b0;
+        padding: 9px 11px;
+        background: #ffffff;
+      }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 4px;
+      }
+      .card-title {
+        font-size: 10pt;
+        font-weight: 700;
+        color: #000000;
+      }
+      .card-tag {
+        font-family: 'Consolas', monospace;
+        font-size: 7.5pt;
+        color: #842aa6;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .card p {
+        font-size: 8.8pt;
+        line-height: 1.4;
+        color: #4d4d4d;
+      }
+      .pills {
+        margin-top: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .pill {
+        font-family: 'Consolas', monospace;
+        font-size: 7.5pt;
+        padding: 1px 6px;
+        border: 1px solid #b0b0b0;
+        background: #f4f4f2;
+        color: #000000;
+      }
+      .project-box {
+        border: 1.5px solid #000000;
+        padding: 10px 12px;
+        box-shadow: 4px 4px 0 #000000;
+        background: #ffffff;
+      }
+      .project-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .project-head h3 {
+        font-size: 10.5pt;
+        font-weight: 800;
+        color: #000000;
+      }
+      .project-url {
+        font-family: 'Consolas', monospace;
+        font-size: 8pt;
+        color: #842aa6;
+      }
+      .project-box p {
+        margin-top: 5px;
+        font-size: 9pt;
+        line-height: 1.45;
+        color: #4d4d4d;
+      }
+      .edu-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .edu-item {
+        border: 1px solid #b0b0b0;
+        padding: 8px 11px;
+        background: #f4f4f2;
+      }
+      .edu-period {
+        font-family: 'Consolas', monospace;
+        font-size: 8pt;
+        font-weight: 700;
+        color: #ffffff;
+        background: #000000;
+        display: inline-block;
+        padding: 1px 6px;
+        margin-bottom: 4px;
+      }
+      .edu-item h3 {
+        font-size: 9.8pt;
+        font-weight: 700;
+        color: #000000;
+      }
+      .edu-item p {
+        font-size: 8.5pt;
+        color: #4d4d4d;
+        margin-top: 2px;
+      }
+      .footer {
+        border-top: 1px solid #b0b0b0;
+        padding-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        font-family: 'Consolas', monospace;
+        font-size: 8pt;
+        color: #7d7d7d;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <div class="top-bar"></div>
+
+      <header class="header">
+        <div>
+          <div class="eyebrow">CURRICULUM VITAE // 2026</div>
+          <h1>DEXTER P. <span class="accent">DI</span>MATAO</h1>
+          <div class="subtitle">
+            PC Builder · Hardware Troubleshooter · Web Development Explorer
+          </div>
+          <div class="meta-grid">
+            <span><strong>Location:</strong> Sumilao, Bukidnon, Philippines</span>
+            <span><strong>Born:</strong> May 5, 2004 (Age 22)</span>
+            <span><strong>Email:</strong> sonicdexter12@gmail.com</span>
+            <span><strong>GitHub:</strong> github.com/DexterDimatao</span>
+            <span><strong>LinkedIn:</strong> linkedin.com/in/dexter-dimatao-9a5188457</span>
+            <span><strong>Facebook:</strong> fb.com/dodokdedex</span>
+          </div>
+        </div>
+
+        <div class="photo-frame">
+          <img src="../src/assets/owner-1.jpg" alt="Dexter P. Dimatao" />
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section-title">
+          <span class="section-num">01</span>
+          <h2>Profile</h2>
+          <div class="line"></div>
+        </div>
+        <p class="summary">
+          22-year-old tech enthusiast from Sumilao, Bukidnon focused on taking machines apart and
+          putting them back together better: building custom PCs, tracking down hardware faults,
+          and making old rigs run like new. Also exploring modern web development, building
+          practical projects like Early Learn Hub to bring a hands-on engineering mindset to the web.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <span class="section-num">02</span>
+          <h2>Technical Skills</h2>
+          <div class="line"></div>
+        </div>
+        <div class="skills-grid">
+          <div class="card">
+            <div class="card-top">
+              <span class="card-title">PC Building</span>
+              <span class="card-tag">Primary</span>
+            </div>
+            <p>
+              Custom desktop builds tailored to budget and workload — thoughtful component pairing,
+              airflow planning, and clean cable management.
+            </p>
+            <div class="pills">
+              <span class="pill">Custom Builds</span>
+              <span class="pill">Part Selection</span>
+              <span class="pill">Cable Routing</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <span class="card-title">Hardware Troubleshooting</span>
+              <span class="card-tag">Primary</span>
+            </div>
+            <p>
+              Systematic fault isolation for no-POST, random shutdowns, power delivery faults,
+              RAM instability, GPU artifacts, and storage failures.
+            </p>
+            <div class="pills">
+              <span class="pill">POST / Boot</span>
+              <span class="pill">PSU &amp; Power</span>
+              <span class="pill">RAM / GPU / SSD</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <span class="card-title">Maintenance &amp; Upgrades</span>
+              <span class="card-tag">Primary</span>
+            </div>
+            <p>
+              Deep chassis cleaning, thermal paste repasting, BIOS configuration and updates,
+              storage cloning, and fresh OS installations.
+            </p>
+            <div class="pills">
+              <span class="pill">Thermal Paste</span>
+              <span class="pill">BIOS Setup</span>
+              <span class="pill">SSD &amp; OS Installs</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <span class="card-title">Web Development Basics</span>
+              <span class="card-tag">Secondary</span>
+            </div>
+            <p>
+              Building clean, responsive web interfaces and practical tools using modern front-end
+              fundamentals and version control.
+            </p>
+            <div class="pills">
+              <span class="pill">React</span>
+              <span class="pill">HTML / CSS / JS</span>
+              <span class="pill">Git &amp; GitHub</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <span class="section-num">03</span>
+          <h2>Selected Project</h2>
+          <div class="line"></div>
+        </div>
+        <div class="project-box">
+          <div class="project-head">
+            <h3>Early Learn Hub — Municipality of Manolo Fortich</h3>
+            <span class="project-url">early-learn-hub.vercel.app/login</span>
+          </div>
+          <p>
+            An Early Childhood Care and Development (ECCD) web platform built for the Municipality
+            of Manolo Fortich, Bukidnon — bringing structured digital workflows and accessible
+            sign-in tooling for MSWDO staff, CDC teachers, and approved parents.
+          </p>
+          <div class="pills">
+            <span class="pill">React</span>
+            <span class="pill">Web App</span>
+            <span class="pill">Vercel</span>
+            <span class="pill">ECCD</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <span class="section-num">04</span>
+          <h2>Education</h2>
+          <div class="line"></div>
+        </div>
+        <div class="edu-list">
+          <div class="edu-item">
+            <span class="edu-period">2017 — 2023</span>
+            <h3>Sumilao National High School (SNHS)</h3>
+            <p>Secondary Education · Sumilao, Bukidnon</p>
+          </div>
+          <div class="edu-item">
+            <span class="edu-period">2011 — 2017</span>
+            <h3>Sumilao Elementary School (SES)</h3>
+            <p>Primary Education · Sumilao, Bukidnon</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>DEXTER P. DIMATAO // SUMILAO, BUKIDNON</span>
+      <span>SONICDEXTER12@GMAIL.COM</span>
+    </footer>
+  </body>
+</html>
