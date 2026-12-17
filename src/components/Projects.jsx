@@ -1,14 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Monitor, Cpu } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
+import { Icon } from './Icon';
 
 function ProjectPanelPreview({ project }) {
-  if (project.featured) {
+  if (project.image) {
     return (
-      <div className="relative overflow-hidden border border-ink bg-paper p-4 sm:p-5">
-        {/* Stylized monochrome + purple UI wireframe preview for Early Learn Hub */}
-        <div className="flex items-center justify-between border-b border-ink-border pb-2.5">
+      <div className="relative overflow-hidden border border-ink bg-paper">
+        {/* Top browser strip */}
+        <div className="flex items-center justify-between border-b border-ink-border bg-surface px-3.5 py-2">
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 bg-ink" />
             <span className="h-2 w-2 bg-accent-500" />
@@ -19,36 +19,21 @@ function ProjectPanelPreview({ project }) {
           </span>
         </div>
 
-        <div className="mt-4 grid grid-cols-12 gap-3">
-          <div className="col-span-7 border border-ink bg-surface p-3">
-            <span className="inline-block bg-accent-500 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-black">
-              ECCD PLATFORM
-            </span>
-            <p className="mt-2 font-display text-2xl tracking-wide text-ink">
-              EARLYLEARN HUB
-            </p>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-              MANOLO FORTICH · BUKIDNON
-            </p>
-            <div className="mt-3 space-y-1.5">
-              <div className="h-2 w-4/5 bg-ink/15" />
-              <div className="h-2 w-3/5 bg-ink/15" />
-            </div>
-          </div>
-
-          <div className="col-span-5 flex flex-col justify-between border border-ink bg-ink p-3 text-paper">
-            <div className="flex items-center justify-between">
-              <Monitor className="h-4 w-4 text-accent-200" />
-              <span className="font-mono text-[9px] uppercase tracking-widest text-accent-200">
-                LOGIN
-              </span>
-            </div>
-            <div className="space-y-1.5 py-2">
-              <div className="h-4 border border-white/25 bg-white/10" />
-              <div className="h-4 border border-white/25 bg-white/10" />
-              <div className="h-4 bg-accent-500" />
-            </div>
-          </div>
+        {/* Monochrome + purple-accented screenshot matching system palette */}
+        <div className="relative aspect-[16/9] overflow-hidden bg-ink">
+          <img
+            src={project.image}
+            alt={project.imageAlt || project.title}
+            loading="lazy"
+            className="h-full w-full object-cover object-center grayscale contrast-115 transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-accent-500/15 mix-blend-color transition-colors duration-300 group-hover:bg-accent-500/40"
+          />
+          <span className="absolute bottom-2.5 left-2.5 border border-ink bg-surface px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-ink">
+            ECCD // MANOLO FORTICH
+          </span>
         </div>
       </div>
     );
@@ -57,9 +42,9 @@ function ProjectPanelPreview({ project }) {
   return (
     <div className="relative flex h-36 items-center justify-center overflow-hidden border border-dashed border-ink-border bg-paper p-4">
       <div className="bg-halftone absolute inset-0 opacity-40" aria-hidden="true" />
-      <div className="relative z-10 flex flex-col items-center gap-2 text-center">
-        <Cpu className="h-6 w-6 text-ink-muted" />
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
+      <div className="relative z-10 flex flex-col items-center gap-2 text-center text-ink-muted">
+        <Icon name={project.number === '02' ? 'pc-tower' : 'tools-troubleshoot'} size={28} />
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
           {project.previewLabel}
         </span>
       </div>
@@ -82,9 +67,12 @@ export function Projects() {
           className="mb-12 flex flex-col justify-between gap-4 border-b border-ink-border pb-6 md:flex-row md:items-end"
         >
           <div>
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[var(--color-accent-text)]">
-              03 // SELECTED WORK
-            </span>
+            <div className="flex items-center gap-2">
+              <Icon name="projects" size={16} className="text-ink" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[var(--color-accent-text)]">
+                03 // SELECTED WORK
+              </span>
+            </div>
             <h2 className="mt-2 font-display text-4xl tracking-wide text-ink sm:text-5xl lg:text-6xl">
               PROJECTS &amp; BUILDS
             </h2>
@@ -176,7 +164,7 @@ export function Projects() {
                       className="inline-flex items-center gap-1.5 border border-ink bg-ink px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-paper transition-all duration-200 hover:-skew-x-6 hover:border-accent-500 hover:bg-accent-500 hover:text-black"
                     >
                       <span>{project.ctaLabel}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <Icon name="arrow-up-right" size={14} />
                     </a>
                   ) : (
                     <span className="inline-flex items-center border border-dashed border-ink-border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
